@@ -24,15 +24,15 @@ jobs:
     runs-on: ${{ matrix.config.os }}
     container: ${{ matrix.config.container }}
     strategy:
-      fail-fast: false
+      fail-fast: true
       matrix:
         config:
         - {
             name: "Windows - 64-bit",
             os: windows-latest,
 
-            extra_options: "-DCMAKE_PREFIX_PATH=C:/WohlMinGWw64/mingw64 \
-            -DTHEXTECH_EXECUTABLE_NAME=thextech \
+            extra_options: "-DCMAKE_PREFIX_PATH=C:/WohlMinGWw64/mingw64 \\
+            -DTHEXTECH_EXECUTABLE_NAME=thextech \\
             -DCMAKE_TOOLCHAIN_FILE=`pwd`/cmake/ci_windows_mingw_toolchain_x64.cmake",
 
             generator: "Ninja",
@@ -49,8 +49,8 @@ jobs:
             name: "Windows - 32-bit",
             os: windows-latest,
 
-            extra_options: "-DCMAKE_PREFIX_PATH=C:/WohlMinGWw64/mingw32 \
-            -DTHEXTECH_EXECUTABLE_NAME=thextech \
+            extra_options: "-DCMAKE_PREFIX_PATH=C:/WohlMinGWw64/mingw32 \\
+            -DTHEXTECH_EXECUTABLE_NAME=thextech \\
             -DCMAKE_TOOLCHAIN_FILE=`pwd`/cmake/ci_windows_mingw_toolchain_x32.cmake",
 
             generator: "Ninja",
@@ -67,9 +67,9 @@ jobs:
             name: "Windows - 32-bit (legacy floats)",
             os: windows-latest,
 
-            extra_options: "-DCMAKE_PREFIX_PATH=C:/WohlMinGWw64/mingw32 \
-            -DTHEXTECH_EXECUTABLE_NAME=thextech \
-            -DCMAKE_TOOLCHAIN_FILE=`pwd`/cmake/ci_windows_mingw_toolchain_x32.cmake \
+            extra_options: "-DCMAKE_PREFIX_PATH=C:/WohlMinGWw64/mingw32 \\
+            -DTHEXTECH_EXECUTABLE_NAME=thextech \\
+            -DCMAKE_TOOLCHAIN_FILE=`pwd`/cmake/ci_windows_mingw_toolchain_x32.cmake \\
             -DTHEXTECH_FIXED_POINT=OFF",
 
             generator: "Ninja",
@@ -101,8 +101,8 @@ jobs:
       id: upload-check
       shell: bash
       run: |
-        if [[ "${{ secrets.builds_login }}" != '' && \
-              "${{ secrets.builds_password }}" != '' && \
+        if [[ "${{ secrets.builds_login }}" != '' && \\
+              "${{ secrets.builds_password }}" != '' && \\
               "${{ secrets.builds_host }}" != '' ]]; then
           echo "available=true" >> $GITHUB_OUTPUT;
         else
